@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR Galaxy Dashboard - Full 7 Menus</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* ---------------- Body & Background ---------------- */
+body, html { 
+    margin:0; padding:0; 
+    font-family:'Inter',sans-serif; 
+    height:100%; overflow:hidden; 
+    background:#0b0f2c; 
+}
+
+#galaxy, #nebula { 
+    position:absolute; top:0; left:0; 
+    width:100%; height:100%; 
+}
+#galaxy { z-index:0; overflow:hidden; }
+#nebula { 
+    z-index:1; 
+    background: radial-gradient(circle at 20% 30%, rgba(255,100,200,0.15), transparent 60%), 
+                radial-gradient(circle at 70% 70%, rgba(100,200,255,0.15), transparent 60%);
+    animation: nebulaMove 60s linear infinite; 
+}
+@keyframes nebulaMove { 
+    0%{background-position:0 0,0 0;} 
+    100%{background-position:1000px 0,-1000px 0;} 
+}
+
+/* ---------------- Content ---------------- */
+.content { 
+    position:relative; z-index:2; 
+    padding:25px; color:#fff; 
+    height:100%; box-sizing:border-box; 
+    overflow-y:auto; 
+}
+
+h1 { font-size:42px; text-shadow:0 0 15px #66ccff; margin-bottom: 5px;}
+p { color:#66ccff; margin-bottom: 30px; }
+
+/* ---------------- BIG App Icon Grid ---------------- */
+.app-icon-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap:30px;
+    justify-items:center;
+}
+
+.menu-item-button {
+    display:flex; flex-direction:column; align-items:center;
+    cursor:pointer; transition:0.35s; text-align:center;
+}
+.menu-item-button:hover { transform:scale(1.12); }
+
+.menu-icon-wrapper {
+    width:120px; height:120px;
+    border-radius:25px;
+    display:flex; justify-content:center; align-items:center;
+    background:#fff;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.45), 0 0 25px rgba(102,204,255,0.4);
+    transition:0.35s;
+}
+
+.icon { font-size:60px; }
+.text { 
+    font-size:18px; font-weight:700; 
+    margin-top:12px; color:#fff; 
+    text-shadow: 0 0 8px rgba(102,204,255,0.8);
+}
+
+/* ---------------- Submenu Modal ---------------- */
+.submenu-modal {
+    display:none; position:fixed; top:0; left:0; 
+    width:100%; height:100%;
+    background: rgba(5, 5, 20, 0.94); 
+    backdrop-filter: blur(20px);
+    justify-content:center; align-items:center; z-index:100;
+}
+
+.submenu-container {
+    background: rgba(10,10,30,0.7); 
+    border-radius:28px;
+    border: 1px solid rgba(102,204,255,0.3);
+    box-shadow: 0 0 50px rgba(102,204,255,0.2);
+    padding:40px; width:92%; height:88%; overflow-y:auto;
+    position: relative;
+}
+
+.submenu-title { 
+    color:#fff; font-size:35px; font-weight:700; 
+    text-align:center; margin-bottom:20px; 
+    text-shadow:0 0 15px #66ccff; 
+}
+
+/* --- GALAXY TABLE STYLE --- */
+table { width:100%; border-collapse:collapse; margin-top:15px; }
+th {
+    background: rgba(102,204,255,0.1);
+    color: #ff66cc; text-shadow: 0 0 8px #ff66cc;
+    padding: 12px; border-bottom: 2px solid #66ccff;
+}
+td {
+    padding:12px; border-bottom:1px solid rgba(102,204,255,0.15);
+    text-align:center;
+    color: #00f2ff; /* ตัวหนังสือเรืองแสงฟ้า */
+    text-shadow: 0 0 8px rgba(0,242,255,0.5);
+}
+
+input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #66ccff; border-radius: 6px;
+    color: #00f2ff; padding: 6px;
+    text-shadow: 0 0 5px #00f2ff; outline: none; width: 85%;
+}
+
+.controls button, .table-actions button {
+    background: transparent; border: 1px solid #ff66cc;
+    color: #ff66cc; padding: 6px 12px; margin: 2px;
+    border-radius: 8px; cursor: pointer;
+    text-shadow: 0 0 5px #ff66cc; transition: 0.3s;
+}
+.controls button:hover, .table-actions button:hover {
+    background: #ff66cc; color: #fff; box-shadow: 0 0 15px #ff66cc;
+}
+
+.close-modal { position:absolute; top:20px; right:30px; color:#fff; font-size:40px; cursor:pointer; }
+
+/* ---------------- LOGIN & LOGOUT ---------------- */
+#login-overlay {
+    position:fixed; inset:0; z-index:200;
+    background:#050510; display:flex; justify-content:center; align-items:center;
+}
+.login-box {
+    background:rgba(10,10,30,0.9); padding:40px; border-radius:24px;
+    width:320px; text-align:center; border: 1px solid #66ccff;
+    box-shadow:0 0 30px rgba(102,204,255,0.3);
+}
+.logout-btn { position:fixed; top:15px; right:20px; z-index:50; cursor:pointer; color:#66ccff; text-shadow:0 0 10px #66ccff; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<div id="galaxy"></div>
+<div id="nebula"></div>
+
+<div id="login-overlay">
+  <div class="login-box">
+    <h2 style="color:#66ccff; text-shadow:0 0 10px #66ccff;">🚀 CORONA Promax</h2>
+    <input id="login-user" placeholder="Username" style="margin-bottom:15px;">
+    <input id="login-pass" type="password" placeholder="Password" style="margin-bottom:20px;">
+    <button onclick="login()" style="width:100%; padding:12px; background:#66ccff; border:none; border-radius:10px; cursor:pointer; font-weight:bold;">LOGIN</button>
+  </div>
+</div>
+
+<div class="logout-btn" onclick="logout()">LOGOUT</div>
+
+<div class="content">
+    <h1>Corona Promax</h1>
+    <p>HELLO</p>
+
+    <div class="app-icon-grid">
+        <div class="menu-item-button" data-title="Employees" data-fields='["EMP_ID","FULL_NAME","GENDER","PHONE","ADDRESS"]'>
+            <div class="menu-icon-wrapper"><span class="material-icons icon" style="color:#E74C3C">badge</span></div>
+            <span class="text">Employees</span>
+        </div>
+
+        <div class="menu-item-button" data-title="Attendance" data-fields='["ATT_ID","DATE","TIME_IN","TIME_OUT","TOTAL_HR"]'>
+            <div class="menu-icon-wrapper"><span class="material-icons icon" style="color:#3498DB">schedule</span></div>
+            <span class="text">Attendance</span>
+        </div>
+
+        <div class="menu-item-button" data-title="Leave Approval" data-fields='["LV_ID","TYPE","STATUS","START","END","APPROVER_ID"]'>
+            <div class="menu-icon-wrapper"><span class="material-icons icon" style="color:#2ECC71">approval</span></div>
+            <span class="text">Leave</span>
+        </div>
+
+        <div class="menu-item-button" data-title="Payroll" data-fields='["PAY_ID","SALARY","ALLOWANCE","PERIOD"]'>
+            <div class="menu-icon-wrapper"><span class="material-icons icon" style="color:#F39C12">payments</span></div>
+            <span class="text">Payroll</span>
+        </div>
+
+        <div class="menu-item-button" data-title="Leave Balance" data-fields='["BAL_ID","TOTAL","USED","REMAINING"]'>
+            <div class="menu-icon-wrapper"><span class="material-icons icon" style="color:#9B59B6">fact_check</span></div>
+            <span class="text">Balance</span>
+        </div>
+
+        <div class="menu-item-button" data-title="Performance" data-fields='["REV_ID","DATE","SCORE","COMMENT"]'>
+            <div class="menu-icon-wrapper"><span class="material-icons icon" style="color:#00BCD4">star_rate</span></div>
+            <span class="text">Performance</span>
+        </div>
+
+        <div class="menu-item-button" data-title="Tax Deduction" data-fields='["TAX_ID","TAX_AMOUNT","SSF_AMOUNT"]'>
+            <div class="menu-icon-wrapper"><span class="material-icons icon" style="color:#607D8B">account_balance</span></div>
+            <span class="text">Tax</span>
+        </div>
+    </div>
+</div>
+
+<div class="submenu-modal" id="submenu-modal">
+    <div class="submenu-container">
+        <span class="material-icons close-modal" onclick="closeModal()">close</span>
+        <div class="submenu-title" id="submenu-title"></div>
+        <div class="controls" id="modal-controls"></div>
+        <div id="submenu-list"></div>
+    </div>
+</div>
+
+<script>
+// --- STARS GENERATOR ---
+const galaxy = document.getElementById('galaxy');
+for(let i=0;i<200;i++){
+    const star=document.createElement('div');
+    star.style.cssText = `position:absolute; width:2px; height:2px; background:#fff; top:${Math.random()*100}%; left:${Math.random()*100}%; opacity:${Math.random()}; border-radius:50%; box-shadow:0 0 5px #fff;`;
+    galaxy.appendChild(star);
+}
+
+// --- DATA SYSTEM (LOCAL STORAGE) ---
+const mockDefaults = {
+    employees: [{"EMP_ID":"E001","FULL_NAME":"John Doe","GENDER":"M","PHONE":"0123456789","ADDRESS":"Bangkok"}],
+    attendance: [{"ATT_ID":"A001","DATE":"2025-12-17","TIME_IN":"09:00","TIME_OUT":"18:00","TOTAL_HR":"9"}],
+    leave_approval: [{"LV_ID":"L001","TYPE":"Sick","STATUS":"Approved","START":"2025-01-01","END":"2025-01-02","APPROVER_ID":"A007"}],
+    payroll: [{"PAY_ID":"P001","SALARY":"50000","ALLOWANCE":"5000","PERIOD":"Dec 2025"}],
+    leave_balance: [{"BAL_ID":"B001","TOTAL":"15","USED":"3","REMAINING":"12"}],
+    performance: [{"REV_ID":"R001","DATE":"2025-11-01","SCORE":"95","COMMENT":"Excellent work"}],
+    tax_deduction: [{"TAX_ID":"T001","TAX_AMOUNT":"1500","SSF_AMOUNT":"750"}]
+};
+
+let currentUserRole = null;
+
+function login(){
+    const user=document.getElementById('login-user').value;
+    if(user){
+        currentUserRole = (user === 'admin') ? 'admin' : 'user';
+        document.getElementById('login-overlay').style.display='none';
+    }
+}
+
+function logout(){ location.reload(); }
+
+// --- CORE FUNCTIONS ---
+const buttons = document.querySelectorAll('.menu-item-button');
+const modal = document.getElementById('submenu-modal');
+
+buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const title = btn.getAttribute('data-title');
+        const fields = JSON.parse(btn.getAttribute('data-fields'));
+        showModal(title, fields);
+    });
+});
+
+function showModal(title, fields) {
+    modal.style.display = 'flex';
+    document.getElementById('submenu-title').textContent = title;
+    
+    // ดึงข้อมูลจาก LocalStorage
+    const key = `hr_galaxy_${title.replace(/\s/g, '_').toLowerCase()}`;
+    let data = JSON.parse(localStorage.getItem(key)) || mockDefaults[title.replace(/\s/g, '_').toLowerCase()] || [];
+
+    renderTable(data, fields, title);
+}
+
+function renderTable(data, fields, title) {
+    const listDiv = document.getElementById('submenu-list');
+    const controlDiv = document.getElementById('modal-controls');
+    listDiv.innerHTML = '';
+    controlDiv.innerHTML = '';
+
+    // สร้างปุ่ม Add
+    if(currentUserRole === 'admin') {
+        const addBtn = document.createElement('button');
+        addBtn.innerHTML = '🚀 Add New Record';
+        addBtn.onclick = () => createEmptyRow(fields, title);
+        controlDiv.appendChild(addBtn);
+    }
+
+    let html = `<table><thead><tr>`;
+    fields.forEach(f => html += `<th>${f}</th>`);
+    html += `<th>Actions</th></tr></thead><tbody>`;
+
+    data.forEach((row, index) => {
+        html += `<tr data-index="${index}">`;
+        fields.forEach(f => html += `<td>${row[f] || '-'}</td>`);
+        html += `<td class="table-actions">
+            <button onclick="editRow(this, '${title}')">Edit</button>
+            <button onclick="deleteRow(${index}, '${title}')">Delete</button>
+        </td></tr>`;
+    });
+    html += `</tbody></table>`;
+    listDiv.innerHTML = html;
+}
+
+function editRow(btn, title) {
+    const row = btn.parentElement.parentElement;
+    for(let i=0; i<row.cells.length-1; i++) {
+        const val = row.cells[i].textContent;
+        row.cells[i].innerHTML = `<input type="text" value="${val}">`;
+    }
+    btn.textContent = 'Save';
+    btn.onclick = () => saveRow(row, title);
+}
+
+function saveRow(row, title) {
+    const key = `hr_galaxy_${title.replace(/\s/g, '_').toLowerCase()}`;
+    const fields = JSON.parse(document.querySelector(`[data-title="${title}"]`).getAttribute('data-fields'));
+    
+    // ดึงข้อมูลเดิม
+    let data = JSON.parse(localStorage.getItem(key)) || mockDefaults[title.replace(/\s/g, '_').toLowerCase()] || [];
+    const index = row.getAttribute('data-index');
+    
+    const newObj = {};
+    for(let i=0; i<fields.length; i++) {
+        const input = row.cells[i].querySelector('input');
+        newObj[fields[i]] = input ? input.value : row.cells[i].textContent;
+    }
+
+    if(index !== null && index !== undefined && index !== "") {
+        data[index] = newObj;
+    } else {
+        data.push(newObj);
+    }
+    
+    localStorage.setItem(key, JSON.stringify(data));
+    showModal(title, fields); // รีเฟรชตาราง
+}
+
+function deleteRow(index, title) {
+    if(confirm('Confirm Delete?')) {
+        const key = `hr_galaxy_${title.replace(/\s/g, '_').toLowerCase()}`;
+        let data = JSON.parse(localStorage.getItem(key)) || [];
+        data.splice(index, 1);
+        localStorage.setItem(key, JSON.stringify(data));
+        const fields = JSON.parse(document.querySelector(`[data-title="${title}"]`).getAttribute('data-fields'));
+        showModal(title, fields);
+    }
+}
+
+function createEmptyRow(fields, title) {
+    const tbody = document.querySelector('tbody');
+    if(!tbody) return;
+    const row = tbody.insertRow(0);
+    for(let i=0; i<fields.length; i++) {
+        row.insertCell(i).innerHTML = `<input type="text" placeholder="...">`;
+    }
+    const actionCell = row.insertCell(fields.length);
+    actionCell.className = 'table-actions';
+    actionCell.innerHTML = `<button onclick="saveRow(this.parentElement.parentElement, '${title}')">Save</button>`;
+}
+
+function closeModal() { modal.style.display = 'none'; }
+
+// ป้องกันการปิดเมื่อคลิกเนื้อหาข้างใน
+document.querySelector('.submenu-container').addEventListener('click', (e) => e.stopPropagation());
+</script>
+</body>
+</html>
